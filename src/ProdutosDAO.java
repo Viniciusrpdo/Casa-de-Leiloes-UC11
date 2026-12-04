@@ -16,6 +16,23 @@ import java.util.ArrayList;
 
 
 public class ProdutosDAO {
+    public boolean venderProduto(int id) {
+        String sql = "UPDATE produtos SET status = 'Vendido' WHERE id = ? AND status <> 'Vendido'";
+        try (Connection conexao = new conectaDAO().connectDB()) {
+            if (conexao == null) return false;
+            try (PreparedStatement stmt = conexao.prepareStatement(sql)) {
+                stmt.setInt(1, id);
+                return stmt.executeUpdate() == 1;
+            }
+        } catch (java.sql.SQLException e) {
+            return false;
+        }
+    }
+    public ArrayList<ProdutosDTO> listarProdutosVendidos() {
+        ArrayList<ProdutosDTO> vendidos = listarProdutos();
+        vendidos.removeIf(p -> !"Vendido".equals(p.getStatus()));
+        return vendidos;
+    }
     
     Connection conn;
     PreparedStatement prep;
