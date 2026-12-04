@@ -16,6 +16,11 @@ import java.util.ArrayList;
 
 
 public class ProdutosDAO {
+    public ArrayList<ProdutosDTO> listarProdutosVendidos() {
+        ArrayList<ProdutosDTO> vendidos = listarProdutos();
+        vendidos.removeIf(p -> !"Vendido".equals(p.getStatus()));
+        return vendidos;
+    }
     
     Connection conn;
     PreparedStatement prep;
